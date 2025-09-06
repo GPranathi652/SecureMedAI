@@ -1,0 +1,47 @@
+## 🚑 SecureMed – Privacy-Preserving Healthcare AI (Replit Prompt)
+
+### Build a full-stack web app called *SecureMed* where:
+- Patients can register/login and securely enter symptoms and vitals.
+- The app returns a triage risk score (low/medium/high) from an ML model.
+- All personal info (name, email, phone) is stored AES-256-GCM encrypted in MongoDB.
+- The backend uses *FastAPI (Python)* with JWT authentication, Argon2 password hashing, and exposes endpoints:
+    - /auth/signup (register patient)
+    - /auth/login (login, returns JWT)
+    - /predict (receives symptom+vital JSON, returns score & risk band)
+    - /train-dp (admin: differential privacy model training with DP-SGD, log ε and δ)
+    - /he/score (optional: encrypted inference, receives encrypted features and returns encrypted score)
+- Machine Learning is handled by PyTorch: start with logistic regression or small MLP; DP-SGD (Opacus) retraining available.
+- React frontend (with Tailwind CSS) includes:
+    - Signup/Login forms
+    - Patient dashboard: input form for symptoms/vitals (fever, cough, SpO₂, HR, age group)
+    - Results card for risk score and explanation
+    - Toggle for “Private Mode (HE demo)” that runs encrypted prediction for demo, shows latency
+- Database schema in MongoDB:
+    - users: id, encrypted PII, hashed password
+    - visits: patient ID, features, label, risk_score, model_id
+    - models: artifact/version, ε, δ, metrics
+- Docker Compose setup: includes backend, frontend, and MongoDB services.
+- Add README explaining setup, architecture, privacy aspects, and demo steps.
+
+***
+
+*Tech stack:*  
+- Frontend: React 18, Vite, Tailwind  
+- Backend: FastAPI (Python), PyTorch, Opacus  
+- Security: pyjwt, argon2-cffi, cryptography (AES-256-GCM)  
+- Database: MongoDB  
+- HE demo: TenSEAL  
+- Infra: Docker Compose
+
+***
+
+*Scope notes:*  
+- Only one user role: patient  
+- ML is simple, privacy is top priority  
+- Privacy features shown: AES PII, JWT, DP-SGD training, optional HE demo
+
+***
+
+**Generate full stack folder structure, sample code, and Docker Compose config.  
+Include exact API endpoints as described, with skeletons for ML, DP, encryption, and core logic in FastAPI.  
+Frontend must have clean forms and dashboard, showing end-to-end flow for patients.**
